@@ -40,6 +40,9 @@ jobs:
     name: deploy document
     runs-on: ubuntu-latest
     needs: test
+    permissions:
+      # peaceiris/actions-gh-pages が gh-pages ブランチに push するため
+      contents: write
     steps:
       - uses: actions/checkout@v3
       - uses: oven-sh/setup-bun@v2
